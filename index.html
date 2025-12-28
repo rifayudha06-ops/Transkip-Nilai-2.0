@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akademik Sipil - Manajer Transkrip Nilai</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bright-theme">
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <div class="header-info">
+          <h1>📚 Transkrip Nilai Akademik</h1>
+            <p>Program Studi Teknik Sipil - UNIVERSITAS WIJAYAKUSUMA PURWOKERTO</p>
+            <div class="watermark" aria-hidden="true" role="presentation">PROJECT BY RIF'AA YUDHA PRATAMA</div>
+        </div>
+        <div class="header-actions">
+          <button class="btn btn-secondary" onclick="printTranscript()" title="Cetak ke PDF">
+            <span>🖨️</span> Cetak
+          </button>
+          <button class="btn btn-primary" onclick="downloadTranscript()" title="Unduh transkrip">
+            <span>💾</span> Unduh
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Student Info Section -->
+      <section class="section" style="--index: 1">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+          <h2 class="section-title">Informasi Mahasiswa</h2>
+          <button class="btn btn-secondary" onclick="toggleEditMode()" id="editBtn" style="padding: 0.5rem 1rem; font-size: 0.9rem;">
+            ✏️ Edit
+          </button>
+        </div>
+        <div class="info-grid">
+          <div class="info-item" id="nameItem">
+            <span class="info-label">Nama Mahasiswa</span>
+            <span class="info-value" id="studentName">RIF'AA YUDHA PRATAMA</span>
+          </div>
+          <div class="info-item" id="nimItem">
+            <span class="info-label">NPM</span>
+            <span class="info-value" id="studentNim">25410104480</span>
+          </div>
+          <div class="info-item" id="batchItem">
+            <span class="info-label">Angkatan</span>
+            <span class="info-value" id="batchValue">2025</span>
+          </div>
+          <div class="info-item">
+            <span class="info-label">IPK Kumulatif</span>
+            <span class="info-value highlight" id="ipkValue">3.68</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Semester Navigation -->
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchSemester(1, event)" data-semester="1">
+          📖 Semester 1
+        </button>
+        <button class="tab-btn" onclick="switchSemester(2, event)" data-semester="2">
+          📖 Semester 2
+        </button>
+        <button class="tab-btn" onclick="switchSemester(3, event)" data-semester="3">
+          📖 Semester 3
+        </button>
+        <button class="tab-btn" onclick="switchSemester(4, event)" data-semester="4">
+          📖 Semester 4
+        </button>
+        <button class="tab-btn" onclick="switchSemester(5, event)" data-semester="5">
+          📖 Semester 5
+        </button>
+        <button class="tab-btn" onclick="switchSemester(6, event)" data-semester="6">
+          📖 Semester 6
+        </button>
+        <button class="tab-btn" onclick="switchSemester(7, event)" data-semester="7">
+          📖 Semester 7
+        </button>
+        <button class="tab-btn" onclick="switchSemester(8, event)" data-semester="8">
+          📖 Semester 8
+        </button>
+      </div>
+
+      <!-- Print Options -->
+      <div class="print-options">
+        <span style="font-weight: 600; color: var(--gray-700);">📋 Opsi Cetak:</span>
+        <button class="btn btn-sm btn-secondary" onclick="printTranscript('current')" title="Cetak semester saat ini">
+          Cetak Semester Ini
+        </button>
+        <button class="btn btn-sm btn-secondary" onclick="printTranscript('all')" title="Cetak semua semester yang sudah ditempuh">
+          Cetak Semua Semester
+        </button>
+        <div style="display: inline-flex; align-items: center; gap: 0.5rem; margin-left: 1rem;">
+          <label for="completedSemestersSelect" style="font-weight:600; color:var(--gray-700);">Semester ditempuh:</label>
+          <select id="completedSemestersSelect" onchange="updateCompletedSemesters(this.value)" class="select-sm">
+            <!-- Options akan diisi oleh JavaScript -->
+          </select>
+        </div>
+      </div>
+
+      <!-- Transcript Table -->
+      <section class="section" style="--index: 2">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+          <h2 class="section-title">Daftar Mata Kuliah</h2>
+          <div style="display: flex; gap: 2rem; font-size: 0.95rem; color: var(--gray-600); flex-wrap: wrap;">
+            <span>📊 SKS: <strong id="totalSks">20</strong></span>
+            <span>⭐ IP: <strong id="semesterIp">3.75</strong></span>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Kode MK</th>
+                <th>Nama Mata Kuliah</th>
+                <th style="text-align: center;">SKS</th>
+                <th style="text-align: center;">Nilai Angka</th>
+                <th style="text-align: center;">Nilai Huruf</th>
+                <th style="text-align: center;">Mutu</th>
+                <th>Keterangan</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody">
+              <!-- Data akan diisi oleh JavaScript -->
+              <tr class="grade-A">
+                <td>1</td>
+                <td>TKS25101</td>
+                <td>Matematika I</td>
+                <td style="text-align: center;">4</td>
+                <td style="text-align: center;"><span class="grade-badge">A</span></td>
+                <td style="text-align: center;">4.0</td>
+                <td class="status-cell"></td>
+              </tr>
+              <tr class="grade-A">
+                <td>2</td>
+                <td>TKS25102</td>
+                <td>Fisika Dasar – Mekanika</td>
+                <td style="text-align: center;">2</td>
+                <td style="text-align: center;"><span class="grade-badge">A</span></td>
+                <td style="text-align: center;">4.0</td>
+                <td class="status-cell"></td>
+              </tr>
+              <tr class="grade-B">
+                <td>3</td>
+                <td>TKS25103</td>
+                <td>Algoritma dan Pemrograman</td>
+                <td style="text-align: center;">2</td>
+                <td style="text-align: center;"><span class="grade-badge">B+</span></td>
+                <td style="text-align: center;">3.5</td>
+                <td class="status-cell"></td>
+              </tr>
+              <tr class="grade-A">
+                <td>4</td>
+                <td>TKS25104</td>
+                <td>Geologi dan Geotektonik</td>
+                <td style="text-align: center;">2</td>
+                <td style="text-align: center;"><span class="grade-badge">A</span></td>
+                <td style="text-align: center;">4.0</td>
+                <td class="status-cell"></td>
+              </tr>
+              <tr class="grade-B">
+                <td>5</td>
+                <td>TKS25105</td>
+                <td>Gambar Struktur Bangunan</td>
+                <td style="text-align: center;">3</td>
+                <td style="text-align: center;"><span class="grade-badge">B</span></td>
+                <td style="text-align: center;">3.0</td>
+                <td class="status-cell"></td>
+              </tr>
+              <tr class="grade-A">
+                <td>6</td>
+                <td>TKS25106</td>
+                <td>Analisis Struktur I</td>
+                <td style="text-align: center;">3</td>
+                <td style="text-align: center;"><span class="grade-badge">A</span></td>
+                <td style="text-align: center;">4.0</td>
+                <td class="status-cell"></td>
+              </tr>
+              <tr class="grade-B">
+                <td>7</td>
+                <td>TKS25107</td>
+                <td>Geomatika</td>
+                <td style="text-align: center;">1</td>
+                <td style="text-align: center;"><span class="grade-badge">B+</span></td>
+                <td style="text-align: center;">3.5</td>
+                <td class="status-cell"></td>
+              </tr>
+              <tr class="grade-A">
+                <td>8</td>
+                <td>TKS25108</td>
+                <td>Praktikum Geomatika</td>
+                <td style="text-align: center;">1</td>
+                <td style="text-align: center;"><span class="grade-badge">A</span></td>
+                <td style="text-align: center;">4.0</td>
+                <td class="status-cell"></td>
+              </tr>
+              <tr class="grade-B">
+                <td>9</td>
+                <td>UNO2010</td>
+                <td>Jati Diri Unwiku</td>
+                <td style="text-align: center;">2</td>
+                <td style="text-align: center;"><span class="grade-badge">B</span></td>
+                <td style="text-align: center;">3.0</td>
+                <td class="status-cell"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Summary Card -->
+        <div class="summary-card">
+          <div class="summary-item">
+            <span class="summary-label">📊 Total SKS</span>
+            <span class="summary-value" id="summaryTotalSks">20</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">⭐ IP Semester</span>
+            <span class="summary-value" id="summaryIp">3.75</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">🎯 IPK Kumulatif</span>
+            <span class="summary-value" id="summaryIpk">3.68</span>
+          </div>
+          <div class="summary-item">
+            <span class="summary-label">✨ Status</span>
+            <span class="summary-value" id="summaryStatus">Excellent</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grade Legend -->
+      <section class="section" style="--index: 3">
+        <h2 class="section-title">Keterangan Nilai</h2>
+        <div class="legend-grid">
+          <div class="legend-item">
+            <span class="grade-badge" style="background: linear-gradient(135deg, #dcfce7, #bbf7d0); color: #15803d;">A</span>
+            <span>Sangat Baik (3.75 - 4.00)</span>
+          </div>
+          <div class="legend-item">
+            <span class="grade-badge" style="background: linear-gradient(135deg, #fef3c7, #fde68a); color: #92400e;">B+</span>
+            <span>Baik (3.25 - 3.74)</span>
+          </div>
+          <div class="legend-item">
+            <span class="grade-badge" style="background: linear-gradient(135deg, #fef3c7, #fde68a); color: #92400e;">B</span>
+            <span>Cukup Baik (2.75 - 3.24)</span>
+          </div>
+          <div class="legend-item">
+            <span class="grade-badge" style="background: linear-gradient(135deg, #dbeafe, #bfdbfe); color: #1d4ed8;">C+</span>
+            <span>Cukup (2.25 - 2.74)</span>
+          </div>
+          <div class="legend-item">
+            <span class="grade-badge" style="background: linear-gradient(135deg, #dbeafe, #bfdbfe); color: #1d4ed8;">C</span>
+            <span>Kurang (1.75 - 2.24)</span>
+          </div>
+          <div class="legend-item">
+            <span class="grade-badge" style="background: linear-gradient(135deg, #fee2e2, #fecaca); color: #991b1b;">D</span>
+            <span>Sangat Kurang (1.00 - 1.74)</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>© 2025 Sistem Manajemen Transkrip Nilai • UNIVERSITAS WIJAYAKUSUMA PURWOKERTO • All Rights Reserved</p>
+    </footer>
+  </div>
+
+  <!-- Print Layout (Hidden) -->
+  <div id="printLayout" style="display: none;">
+    <div class="print-container">
+      <div class="print-header">
+        <h1>📚 TRANSKRIP NILAI AKADEMIK</h1>
+        <p>UNIVERSITAS WIJAYAKUSUMA PURWOKERTO • Program Studi Teknik Sipil</p>
+      </div>
+
+      <div class="print-info">
+        <table class="print-info-table">
+          <tr>
+            <td><strong>Nama Mahasiswa</strong></td>
+            <td id="print-name">RIF'AA YUDHA PRATAMA</td>
+            <td><strong>IPK Kumulatif</strong></td>
+            <td id="print-ipk">3.68</td>
+          </tr>
+          <tr>
+            <td><strong>NIM</strong></td>
+            <td id="print-nim">08.2022.12345</td>
+            <td><strong>Total SKS</strong></td>
+            <td id="print-total-sks">142</td>
+          </tr>
+        </table>
+      </div>
+
+      <div id="print-semesters-container">
+        <!-- Semester data akan diisi oleh JavaScript -->
+      </div>
+
+      <div class="print-footer">
+        <p>Dicetak pada: <span id="print-date"></span></p>
+        <p>Untuk versi lengkap, silakan lihat di sistem akademik online</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+
+  <script>
+    // Hitung otomatis "Lulus" / "Tidak Lulus" berdasarkan nilai mutu (kolom Mutu).
+    // Aturan: Mutu >= 2.0 => Lulus; jika Mutu tidak tersedia, fallback pakai huruf (D/E => Tidak Lulus, selainnya => Lulus)
+    window.addEventListener('DOMContentLoaded', function () {
+      const rows = document.querySelectorAll('#tableBody tr');
+      rows.forEach(row => {
+        const statusCell = row.querySelector('.status-cell');
+        if (!statusCell) return;
+
+        // Kolom mutu ada di index 5 atau 6 tergantung struktur; coba ambil cell yang berisi angka
+        let mutu = NaN;
+        // Cari angka di setiap cell pada baris
+        for (let i = 0; i < row.cells.length; i++) {
+          const txt = row.cells[i].textContent.trim().replace(',', '.');
+          if (/^\d+(\.\d+)?$/.test(txt)) {
+            // ambil angka pertama yang ditemukan (mutu)
+            mutu = parseFloat(txt);
+            break;
+          }
+        }
+
+        let status = 'Tidak Lulus';
+        if (!isNaN(mutu)) {
+          status = mutu >= 2.0 ? 'Lulus' : 'Tidak Lulus';
+        } else {
+          // fallback: gunakan nilai huruf jika ada
+          const gradeEl = row.querySelector('.grade-badge');
+          if (gradeEl) {
+            const grade = gradeEl.textContent.trim().toUpperCase();
+            status = (grade === 'D' || grade === 'E') ? 'Tidak Lulus' : 'Lulus';
+          }
+        }
+
+        statusCell.textContent = status;
+        statusCell.classList.add(status === 'Lulus' ? 'status-lulus' : 'status-tidak');
+      });
+    });
+  </script>
+</body>
+</html>
